@@ -25,13 +25,17 @@ else
 fi
 
 # Install oh-my-posh binary
-if [ -f "oh-my-posh" ]; then
-    echo "Installing oh-my-posh binary..."
-    cp oh-my-posh ~/.local/bin/
-    chmod +x ~/.local/bin/oh-my-posh
-    echo "✓ oh-my-posh binary installed"
+echo "Installing oh-my-posh..."
+if command -v oh-my-posh >/dev/null 2>&1; then
+    echo "✓ oh-my-posh already installed"
 else
-    echo "⚠ oh-my-posh binary not found in config_files"
+    echo "Downloading and installing oh-my-posh..."
+    curl -s https://ohmyposh.dev/install.sh | bash -s -- -d ~/.local/bin
+    if [ $? -eq 0 ]; then
+        echo "✓ oh-my-posh installed successfully"
+    else
+        echo "⚠ Failed to install oh-my-posh"
+    fi
 fi
 
 # Install neovim configuration
@@ -49,5 +53,4 @@ echo ""
 echo "Next steps:"
 echo "1. Restart your terminal or run 'source ~/.zshrc'"
 echo "2. Make sure ~/.local/bin is in your PATH"
-echo "3. Install oh-my-posh if not already installed: 'curl -s https://ohmyposh.dev/install.sh | bash -s'"
-echo "4. For neovim, you may need to run ':PackerSync' or equivalent package manager command"
+echo "3. For neovim, you may need to run ':PackerSync' or equivalent package manager command"

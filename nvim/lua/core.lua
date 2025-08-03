@@ -47,6 +47,11 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
+vim.opt.tabstop = 2
+vim.opt.shiftwidth = 2
+vim.opt.expandtab = true
+vim.opt.softtabstop = 2
+
 -- Additional useful settings
 vim.o.scrolloff = 8
 vim.o.sidescrolloff = 8
